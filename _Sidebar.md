@@ -1,1 +1,1 @@
-- [AST](Ast.md)
+- [AST](Ast)
