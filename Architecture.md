@@ -21,7 +21,7 @@ The major feature that the distinct architecture prevents is change the state of
 
 ## Performance
 
-If for any reason your render update time for a small (about 2-3x `vim.v.rows`) page exceeds **5ms**, _ **PLEASE POST AN ISSUE** _ as I consider that a critical performance error.
+If for any reason your render update time for a small (about 2-3x `vim.v.rows`) page exceeds **5ms**, _**PLEASE POST AN ISSUE**_ as I consider that a critical performance error.
 If the rerender time is noticeable, that is completely unacceptable.
 
 > [!NOTE]
