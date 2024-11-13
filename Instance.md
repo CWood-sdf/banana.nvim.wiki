@@ -18,7 +18,6 @@ The methods are:
 - [open](Instance-open)
 - [querySelectorAll](Instance-querySelectorAll)
 - [setBufName](Instance-setBufName)
-- [thing](Instance-thing)
 - [useBuffer](Instance-useBuffer)
 - [useFile](Instance-useFile)
 - [useNml](Instance-useNml)
