@@ -43,7 +43,7 @@ These are functions that change the state of the tree and trigger a rerender
 - [setStyle](Ast-setStyle)
 - [setStyleValue](Ast-setStyleValue)
 - [removeClass](Ast-removeClass)
-- [addClass](Ast-addClass)
+- [addClass](t/addClass)
 - [toggleClass](Ast-toggleClass)
 - [remove](Ast-remove)
 - [appendTextNode](Ast-appendTextNode)
