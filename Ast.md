@@ -10,10 +10,6 @@ The functions are grouped into a few categories.
 These are functions that provide information on the state of the tree.
 
 - [root](Ast-root)
-- [firstStyle](Ast-firstStyle)
-- [allStylesFor](Ast-allStylesFor)
-- [firstStyleValue](Ast-firstStyleValue)
-- [firstStyleComputedValue](Ast-firstStyleComputedValue)
 - [assertHasStyle](Ast-assertHasStyle)
 - [paddingLeft](Ast-paddingLeft)
 - [paddingRight](Ast-paddingRight)
