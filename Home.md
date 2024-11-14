@@ -11,4 +11,5 @@ The starting points for your reading should be:
 
 - [Ast](Ast)
 - [Instance](Instance)
+- [Tags](Tags)
 - [Architecture](Architecture)

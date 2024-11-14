@@ -1,2 +1,4 @@
+- [Home](Home)
 - [AST](Ast)
 - [Instance](Instance)
+- [Tags](Tags)
