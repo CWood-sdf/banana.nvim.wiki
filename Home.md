@@ -7,7 +7,7 @@ The starting points for your reading should be:
 
 > [!CAUTION]
 >
-> The wiki is still a work in progress so if you find something missing, please submit an issue with the title "wiki: ISSUE"
+> The wiki is still a work in progress so if you find something missing, please submit an issue with the title "wiki: YOUR_ISSUE"
 
 - [Ast](Ast)
 - [Instance](Instance)
