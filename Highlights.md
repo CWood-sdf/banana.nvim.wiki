@@ -44,3 +44,24 @@ div {
   hl-bg: linear-gradient(45deg, orange, blue);
 }
 ```
+
+```nml
+<nml>
+  <head>
+    <style>
+    div {
+      width: 5ch;
+      height: 5ch;
+      hl-bg: linear-gradient(45deg, orange, blue);
+    }
+    </style>
+  </head>
+  <body>
+  <div> gradient </div>
+  </body>
+</nml>
+```
+
+the above code looks like:
+
+![gradient](assets/gradient.jpg)
