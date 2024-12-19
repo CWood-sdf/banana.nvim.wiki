@@ -5,3 +5,4 @@
 - [Selectors](Selectors)
 - [Highlights](Highlights)
 - [Properties](Properties)
+- [Templating](Templating)

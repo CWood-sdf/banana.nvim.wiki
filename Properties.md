@@ -1,3 +1,47 @@
+For most of the properties on this page, you can just look up its documentation on the mdn docs
+
+## TOC
+
+- [aspect-ratio](#aspect-ratio)
+- [hl-underline](#hl-underline)
+- [hl-italic](#hl-italic)
+- [hl-bold](#hl-bold)
+- [hl-fg](#hl-fg)
+- [hl-bg](#hl-bg)
+- [hl-\_\_name](#hl-__name)
+- [hl-link](#hl-link)
+- [list-style-type](#list-style-type)
+- [width](#width)
+- [height](#height)
+- [text-align](#text-align)
+- [display](#display)
+- [flex-basis](#flex-basis)
+- [flex-shrink](#flex-shrink)
+- [flex-grow](#flex-grow)
+- [flex-wrap](#flex-wrap)
+- [grid-template-columns](#grid-template-columns)
+- [grid-template-rows](#grid-template-rows)
+- [grid-row](#grid-row)
+- [grid-column](#grid-column)
+- [row-gap](#row-gap)
+- [column-gap](#column-gap)
+- [position](#position)
+- [z-index](#z-index)
+- [left](#left)
+- [right](#right)
+- [top](#top)
+- [bottom](#bottom)
+- [padding](#padding)
+- [padding-left](#padding-left)
+- [padding-right](#padding-right)
+- [padding-top](#padding-top)
+- [padding-bottom](#padding-bottom)
+- [margin](#margin)
+- [margin-left](#margin-left)
+- [margin-right](#margin-right)
+- [margin-top](#margin-top)
+- [margin-bottom](#margin-bottom)
+
 Following is all the properties currently allowed:
 
 ## aspect-ratio

@@ -5,72 +5,107 @@ If there are any missing features of the browser API that you would really like 
 
 The functions are grouped into a few categories.
 
-# Reflection
+## TOC
+
+- [`root`](#root)
+- [`assertHasStyle`](#assertHasStyle)
+- [`paddingLeft`](#paddingLeft)
+- [`paddingRight`](#paddingRight)
+- [`paddingTop`](#paddingTop)
+- [`paddingBottom`](#paddingBottom)
+- [`marginLeft`](#marginLeft)
+- [`marginRight`](#marginRight)
+- [`marginTop`](#marginTop)
+- [`marginBottom`](#marginBottom)
+- [`hasClass`](#hasClass)
+- [`getWidth`](#getWidth)
+- [`getHeight`](#getHeight)
+- [`isNil`](#isNil)
+- [`getAttribute`](#getAttribute)
+- [`isLineHovering`](#isLineHovering)
+- [`isHovering`](#isHovering)
+- [`children`](#children)
+- [`child`](#child)
+- [`getTextContent`](#getTextContent)
+- [`parent`](#parent)
+- [`isHidden`](#isHidden)
+- [`setAttribute`](#setAttribute)
+- [`setStyle`](#setStyle)
+- [`setStyleValue`](#setStyleValue)
+- [`removeClass`](#removeClass)
+- [`addClass`](#addClass)
+- [`toggleClass`](#toggleClass)
+- [`remove`](#remove)
+- [`appendTextNode`](#appendTextNode)
+- [`appendNode`](#appendNode)
+- [`removeChildren`](#removeChildren)
+- [`setTextContent`](#setTextContent)
+- [`attachRemap`](#attachRemap)
 
 These are functions that provide information on the state of the tree.
 
-## `Ast:root()`
+## `root`
 
 Returns the root node of this section of the DOM tree.
 
 - **Returns**: `Banana.Ast` - The root node.
 
-## `Ast:assertHasStyle(style)`
+## `assertHasStyle`
 
 Throws an error if the specified style is not set in the node's style list.
 
 - **Parameters**:
   - `style` (string): The style to look up.
 
-## `Ast:paddingLeft()`
+## `paddingLeft`
 
 Returns the left padding of the element in characters.
 
 - **Returns**: `number` - The left padding in characters.
 
-## `Ast:paddingRight()`
+## `paddingRight`
 
 Returns the right padding of the element in characters.
 
 - **Returns**: `number` - The right padding in characters.
 
-## `Ast:paddingTop()`
+## `paddingTop`
 
 Returns the top padding of the element in characters.
 
 - **Returns**: `number` - The top padding in characters.
 
-## `Ast:paddingBottom()`
+## `paddingBottom`
 
 Returns the bottom padding of the element in characters.
 
 - **Returns**: `number` - The bottom padding in characters.
 
-## `Ast:marginLeft()`
+## `marginLeft`
 
 Returns the left margin of the element in characters.
 
 - **Returns**: `number` - The left margin in characters.
 
-## `Ast:marginRight()`
+## `marginRight`
 
 Returns the right margin of the element in characters.
 
 - **Returns**: `number` - The right margin in characters.
 
-## `Ast:marginTop()`
+## `marginTop`
 
 Returns the top margin of the element in characters.
 
 - **Returns**: `number` - The top margin in characters.
 
-## `Ast:marginBottom()`
+## `marginBottom`
 
 Returns the bottom margin of the element in characters.
 
 - **Returns**: `number` - The bottom margin in characters.
 
-## `Ast:hasClass(c)`
+## `hasClass`
 
 Checks if the node has the specified class.
 
@@ -78,25 +113,25 @@ Checks if the node has the specified class.
   - `c` (string): The class name.
 - **Returns**: `boolean` - `true` if the class is present, `false` otherwise.
 
-## `Ast:getWidth()`
+## `getWidth`
 
 Returns the width of the node's bounding box (content + padding).
 
 - **Returns**: `number` - The width of the bounding box.
 
-## `Ast:getHeight()`
+## `getHeight`
 
 Returns the height of the node's bounding box (content + padding).
 
 - **Returns**: `number` - The height of the bounding box.
 
-## `Ast:isNil()`
+## `isNil`
 
 Checks if the node is a "nil" node, meaning it represents an absence or non-existence in the DOM structure.
 
 - **Returns**: `boolean` - `true` if the node is a nil node, `false` otherwise.
 
-## `Ast:getAttribute(name)`
+## `getAttribute`
 
 Gets the attribute value for the specified name, or `nil` if not found.
 
@@ -104,19 +139,19 @@ Gets the attribute value for the specified name, or `nil` if not found.
   - `name` (string): The attribute name.
 - **Returns**: `string?` - The attribute value or `nil`.
 
-## `Ast:isLineHovering()`
+## `isLineHovering`
 
 Checks if the cursor is on the same line as this node.
 
 - **Returns**: `boolean` - `true` if the cursor is on the same line, `false` otherwise.
 
-## `Ast:isHovering()`
+## `isHovering`
 
 Checks if the cursor is hovering over this node.
 
 - **Returns**: `boolean` - `true` if hovering, `false` otherwise.
 
-## `Ast:children()`
+## `children`
 
 Returns all child AST nodes of this element (excluding text nodes).
 
@@ -169,7 +204,7 @@ Returns all child AST nodes of this element (excluding text nodes).
 </nml>
 ```
 
-## `Ast:child(i)`
+## `child`
 
 Returns the nth non-string child of the node.
 
@@ -193,19 +228,19 @@ Returns the nth non-string child of the node.
 </body>
 ```
 
-## `Ast:getTextContent()`
+## `getTextContent`
 
 Gets the printed text value of this element (excludes newlines).
 
 - **Returns**: `string` - The text content.
 
-## `Ast:parent()`
+## `parent`
 
 Gets the parent node of this node.
 
 - **Returns**: `Banana.Ast` - The parent node.
 
-## `Ast:isHidden()`
+## `isHidden`
 
 Checks if this node is not rendered.
 
@@ -215,7 +250,7 @@ Checks if this node is not rendered.
 
 These are functions that change the state of the tree and trigger a rerender
 
-## `Ast:setAttribute(name, value)`
+## `setAttribute`
 
 Sets the attribute to the specified value.
 
@@ -223,14 +258,14 @@ Sets the attribute to the specified value.
   - `name` (string): The attribute name.
   - `value` (string): The new value of the attribute.
 
-## `Ast:setStyle(value)`
+## `setStyle`
 
 Sets custom style rules, overriding any styles set with `style=""`.
 
 - **Parameters**:
   - `value` (string): The NCSS style string.
 
-## `Ast:setStyleValue(name, value)`
+## `setStyleValue`
 
 Sets the style declaration to the specified value.
 
@@ -238,50 +273,50 @@ Sets the style declaration to the specified value.
   - `name` (string): The style name.
   - `value` (string): The value to set.
 
-## `Ast:removeClass(c)`
+## `removeClass`
 
 Removes the specified class from the node's class list.
 
 - **Parameters**:
   - `c` (string): The class name.
 
-## `Ast:addClass(c)`
+## `addClass`
 
 Adds the specified class to the node's class list.
 
 - **Parameters**:
   - `c` (string): The class name.
 
-## `Ast:toggleClass(c)`
+## `toggleClass`
 
 Toggles the specified class in the node's class list.
 
 - **Parameters**:
   - `c` (string): The class name.
 
-## `Ast:remove()`
+## `remove`
 
 Removes the node from the DOM.
 
-## `Ast:appendTextNode(text)`
+## `appendTextNode`
 
 Appends text to the node's child list.
 
 - **Parameters**:
   - `text` (string): The text to add.
 
-## `Ast:appendNode(node)`
+## `appendNode`
 
 Appends a child node to this node.
 
 - **Parameters**:
   - `node` (`Banana.Ast`): The child node to append.
 
-## `Ast:removeChildren()`
+## `removeChildren`
 
 Removes all children from the node, including text.
 
-## `Ast:setTextContent(str)`
+## `setTextContent`
 
 Sets the text content of this element.
 
@@ -292,7 +327,7 @@ Sets the text content of this element.
 
 These are functions that register some callback that is related to the AST node. Calling these functions does not trigger a rerender
 
-## `Ast:attachRemap(mode, lhs, rhs, mods, opts)`
+## `attachRemap`
 
 Attaches the specified remap to the AST.
 

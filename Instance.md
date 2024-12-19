@@ -1,18 +1,40 @@
 The Instance class is the first of two API surfaces that you will use for most of your code in banana. It is the type of the `document` variable that is predefined on all `<script>` tags
 
+## TOC
+
+- [`body`](#body)
+- [`close`](#close)
+- [`createElement`](#createElement)
+- [`forceRerender`](#forceRerender)
+- [`getBufnr`](#getBufnr)
+- [`getElementById`](#getElementById)
+- [`getElementsByClassName`](#getElementsByClassName)
+- [`getElementsByTag`](#getElementsByTag)
+- [`getScriptParams`](#getScriptParams)
+- [`isOpen`](#isOpen)
+- [`loadNmlTo`](#loadNmlTo)
+- [`on`](#on)
+- [`open`](#open)
+- [`querySelectorAll`](#querySelectorAll)
+- [`setBufName`](#setBufName)
+- [`useBuffer`](#useBuffer)
+- [`useFile`](#useFile)
+- [`useNml`](#useNml)
+- [`useWindow`](#useWindow)
+
 The methods are:
 
-## `Instance:body()`
+## `body`
 
 Returns the body node of the instance.
 
 - **Returns**: `Banana.Ast` - The body node.
 
-## `Instance:close()`
+## `close`
 
 Closes the window that this instance is managing.
 
-## `Instance:createElement(name)`
+## `createElement`
 
 Creates a new element with the specified tag name that can later be attached to the DOM.
 
@@ -20,17 +42,17 @@ Creates a new element with the specified tag name that can later be attached to 
   - `name` (string): The name of the element tag.
 - **Returns**: `Banana.Ast` - The created AST node.
 
-## `Instance:forceRerender()`
+## `forceRerender`
 
 Forces the instance to re-render the window. **Use sparingly, as this may affect performance.**
 
-## `Instance:getBufnr()`
+## `getBufnr`
 
 Gets the buffer number used by the instance.
 
 - **Returns**: `number?` - The buffer number or `nil` if not set.
 
-## `Instance:getElementById(name)`
+## `getElementById`
 
 Finds an element by its ID, similar to JavaScript's `getElementById`.
 
@@ -38,7 +60,7 @@ Finds an element by its ID, similar to JavaScript's `getElementById`.
   - `name` (string): The ID to search for.
 - **Returns**: `Banana.Ast` - The matched AST node.
 
-## `Instance:getElementsByClassName(name)`
+## `getElementsByClassName`
 
 Finds elements by their class name, similar to JavaScript's `getElementsByClassName`.
 
@@ -46,7 +68,7 @@ Finds elements by their class name, similar to JavaScript's `getElementsByClassN
   - `name` (string): The class name to search for.
 - **Returns**: `Banana.Ast[]` - An array of matched AST nodes.
 
-## `Instance:getElementsByTag(name)`
+## `getElementsByTag`
 
 Finds elements by their tag name, similar to JavaScript's `getElementsByTagName`.
 
@@ -54,19 +76,19 @@ Finds elements by their tag name, similar to JavaScript's `getElementsByTagName`
   - `name` (string): The tag name to search for.
 - **Returns**: `Banana.Ast[]` - An array of matched AST nodes.
 
-## `Instance:getScriptParams()`
+## `getScriptParams`
 
 Returns the parameters for the currently running script associated with the instance.
 
 - **Returns**: `Banana.Instance.RouteParams?` - The route parameters or `nil` if not set.
 
-## `Instance:isOpen()`
+## `isOpen`
 
 Checks if the instance is currently open.
 
 - **Returns**: `boolean` - `true` if the instance is open, `false` otherwise.
 
-## `Instance:loadNmlTo(file, ast, remove, preserve)`
+## `loadNmlTo`
 
 Loads a partial NML file to the specified AST node.
 
@@ -76,13 +98,13 @@ Loads a partial NML file to the specified AST node.
   - `remove` (boolean?): Whether to remove all child elements (default: `true`).
   - `preserve` (boolean?): Whether to prevent cloning the AST (default: `false`).
 
-## `Instance:new()`
+## `new`
 
 Creates a new instance.
 
 - **Returns**: `Banana.Instance` - The new instance object.
 
-## `Instance:on(ev, opts)`
+## `on`
 
 Associates the instance with an event or events. (Deprecated - may be replaced by custom events in the future.)
 
@@ -91,11 +113,11 @@ Associates the instance with an event or events. (Deprecated - may be replaced b
   - `opts` (`vim.api.keyset.create_autocmd`): Options for creating the auto-command.
 - **Returns**: `number` - The event ID.
 
-## `Instance:open()`
+## `open`
 
 Opens the window that this instance is managing.
 
-## `Instance:querySelectorAll(sel)`
+## `querySelectorAll`
 
 Selects all elements matching the specified selector, similar to JavaScript's `querySelectorAll`.
 
@@ -103,35 +125,35 @@ Selects all elements matching the specified selector, similar to JavaScript's `q
   - `sel` (string): The selector to match elements.
 - **Returns**: `Banana.Ast[]` - An array of matched AST nodes.
 
-## `Instance:setBufName(str)`
+## `setBufName`
 
 Sets the name of the buffer.
 
 - **Parameters**:
   - `str` (string): The new buffer name.
 
-## `Instance:useBuffer(bufnr)`
+## `useBuffer`
 
 Sets the specified buffer number as the buffer for the instance.
 
 - **Parameters**:
   - `bufnr` (number): The buffer number to use.
 
-## `Instance:useFile(filename)`
+## `useFile`
 
 Uses a specified file as the source of the instance, in NML (Node Markup Language) format.
 
 - **Parameters**:
   - `filename` (string): The NML file to use as the source.
 
-## `Instance:useNml(nml)`
+## `useNml`
 
 Uses a given NML string as the source of the instance.
 
 - **Parameters**:
   - `nml` (string): The NML string to use.
 
-## `Instance:useWindow(winid)`
+## `useWindow`
 
 Sets the specified window ID as the window for the instance to render to.
 

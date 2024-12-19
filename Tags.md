@@ -8,16 +8,13 @@ the body tag for an nml document
 
 for all instances there MUST be one `<body>` under the `<nml>`
 
-
 ## `<br>`
 
 inserts a line break
 
-
 ## `<div>`
 
 a generic block-type container that has no default styling properties of its own
-
 
 ## `<h1>`
 
@@ -30,16 +27,13 @@ h1 {
 
 ```
 
-
 ## `<head>`
 
 the head tag for all `<nml>` documents. a place to put all `<meta>`, `<style>`, `<script>`, `<title>`, etc tags
 
-
 ## `<li>`
 
 A list item tag. See [ul](Tag-ul) and [ol](Tag-ol) for reference
-
 
 ## `<meta>`
 
@@ -55,13 +49,11 @@ for example, to set the buffer filetype, use this tag:
 
 currently, the only supported identifiers are `buf` and `win` (for buffer options and window options, respectively).
 
-
 ## `<nml>`
 
 the nml tag for a document
 
 all nml files that are directly opened by an instance (eg passed as the file parameter to create an instance) must have an nml tag as root tag
-
 
 ## `<ol>`
 
@@ -69,18 +61,15 @@ creates an ordered list
 
 the list type defaults to a number ("1."), but it can be set with [list-style-type](Prop-list-style-type)
 
-
 ## `<p>`
 
 an unstyled block wise element. the only difference between this and [div](Tag-div) is that all elements inside of `<p>` must be inline, whereas `<div>` can contain block elements
-
 
 ## `<pre>`
 
 This tag does not work fully yet **PLEASE DONT USE**
 
 Contains unformatted text (eg any text in a pre will not be touched by the formatter)
-
 
 ### Example
 
@@ -99,11 +88,9 @@ Contains unformatted text (eg any text in a pre will not be touched by the forma
 </nml>
 ```
 
-
 ## `<span>`
 
 an inline element with no default styles. literally consider this element as an inline div
-
 
 ### Examples
 
@@ -177,18 +164,14 @@ with the `use-imports-from` attribute:
 </nml>
 ```
 
-
 ## `<title>`
 
 Sets the name of the buffer
 
 for use in a `<head>` tag
 
-
 ## `<ul>`
 
 creates an unordered list
 
 the list type defaults to a star ("\*"), but it can be set with [list-style-type](Prop-list-style-type)
-
-

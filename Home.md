@@ -17,3 +17,7 @@ The starting points for your reading should be:
 - [Instance](Instance)
 - [Tags](Tags)
 - [Architecture](Architecture)
+
+<!-- prettier-ignore -->
+<!-- generate toc macro:
+ -->
