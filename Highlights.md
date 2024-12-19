@@ -50,8 +50,8 @@ div {
   <head>
     <style>
     div {
-      width: 5ch;
-      height: 5ch;
+      width: 40ch;
+      height: 20ch;
       hl-bg: linear-gradient(45deg, orange, blue);
     }
     </style>

@@ -4,3 +4,4 @@
 - [Tags](Tags)
 - [Selectors](Selectors)
 - [Highlights](Highlights)
+- [Properties](Properties)
