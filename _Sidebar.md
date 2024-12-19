@@ -2,3 +2,5 @@
 - [AST](Ast)
 - [Instance](Instance)
 - [Tags](Tags)
+- [Selectors](Selectors)
+- [Highlights](Highlights)
