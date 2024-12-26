@@ -24,7 +24,7 @@ a heading level-one element. currently it has no default styling so it just appe
 h1 {
   hl-bold: true;
   hl-fg: hl-extract(fg, Title);
-
+}
 ```
 
 ## `<head>`
@@ -43,7 +43,7 @@ to use this tag, just have an attribute that starts with an identifier, then a h
 
 for example, to set the buffer filetype, use this tag:
 
-```nml
+```html
 <meta buf-filetype="lua"></meta>
 ```
 
@@ -73,7 +73,7 @@ Contains unformatted text (eg any text in a pre will not be touched by the forma
 
 ### Example
 
-```nml
+```html
 <nml>
   <head>
     <template name="Greet">
@@ -82,8 +82,10 @@ Contains unformatted text (eg any text in a pre will not be touched by the forma
   </head>
 
   <body>
-    <Greet></Greet> <!-- says "hi" -->
-    <Greet><span> hola </span></Greet> <!-- says "hola" -->
+    <Greet></Greet>
+    <!-- says "hi" -->
+    <Greet><span> hola </span></Greet>
+    <!-- says "hola" -->
   </body>
 </nml>
 ```
@@ -96,7 +98,7 @@ an inline element with no default styles. literally consider this element as an 
 
 with the `name` attribute:
 
-```nml
+```html
 <nml>
   <head>
     <template name="Greet">
@@ -105,15 +107,17 @@ with the `name` attribute:
   </head>
 
   <body>
-    <Greet></Greet> <!-- says "hi" -->
-    <Greet><span> hola </span></Greet> <!-- says "hola" -->
+    <Greet></Greet>
+    <!-- says "hi" -->
+    <Greet><span> hola </span></Greet>
+    <!-- says "hola" -->
   </body>
 </nml>
 ```
 
 with the `import` attribute:
 
-```nml
+```html
 <!-- in PLUGINDIR/banana/plugin/Greet.nml -->
 <div>
   <template name="Greet">
@@ -124,20 +128,21 @@ with the `import` attribute:
 <!-- in some other file -->
 <nml>
   <head>
-    <template import="plugin/Greet">
-    </template>
+    <template import="plugin/Greet"> </template>
   </head>
 
   <body>
-    <Greet></Greet> <!-- says "hi" -->
-    <Greet><span> hola </span></Greet> <!-- says "hola" -->
+    <Greet></Greet>
+    <!-- says "hi" -->
+    <Greet><span> hola </span></Greet>
+    <!-- says "hola" -->
   </body>
 </nml>
 ```
 
 with the `use-imports-from` attribute:
 
-```nml
+```html
 <!-- in PLUGINDIR/banana/plugin/Greet.nml -->
 <div>
   <template name="Greet">
@@ -153,13 +158,14 @@ with the `use-imports-from` attribute:
 <!-- in some other file -->
 <nml>
   <head>
-    <template use-imports-from="plugin/barrel">
-    </template>
+    <template use-imports-from="plugin/barrel"> </template>
   </head>
 
   <body>
-    <Greet></Greet> <!-- says "hi" -->
-    <Greet><span> hola </span></Greet> <!-- says "hola" -->
+    <Greet></Greet>
+    <!-- says "hi" -->
+    <Greet><span> hola </span></Greet>
+    <!-- says "hola" -->
   </body>
 </nml>
 ```
