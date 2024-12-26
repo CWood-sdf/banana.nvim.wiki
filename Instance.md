@@ -106,7 +106,14 @@ Creates a new instance.
 
 ## `on`
 
-Associates the instance with an event or events. (Deprecated - may be replaced by custom events in the future.)
+A wrapper around `nvim_create_autocmd` that attaches the autocmd to the render buffer
+
+This function also allows you to use the special events:
+
+- `Close` when the window is closed with `:q` or `document:close()`
+- `Leave` fired on `WinLeave`
+- `Open` fired on `document:open()`
+- `ScriptDone` fired after scripts have ran
 
 - **Parameters**:
   - `ev` (string|string[]): The event or events to associate with.
@@ -139,9 +146,16 @@ Sets the specified buffer number as the buffer for the instance.
 - **Parameters**:
   - `bufnr` (number): The buffer number to use.
 
+## `requireNml`
+
+Loads the nml file specified at the nml require string as the root of the document
+
+- **Parameters**:
+  - `location` (string): The nml require string
+
 ## `useFile`
 
-Uses a specified file as the source of the instance, in NML (Node Markup Language) format.
+Uses a nml specified file as the source of the instance
 
 - **Parameters**:
   - `filename` (string): The NML file to use as the source.
