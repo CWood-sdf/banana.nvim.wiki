@@ -1,8 +1,0 @@
-- [Home](Home)
-- [AST](Ast)
-- [Instance](Instance)
-- [Tags](Tags)
-- [Selectors](Selectors)
-- [Highlights](Highlights)
-- [Properties](Properties)
-- [Templating](Templating)
