@@ -7,7 +7,13 @@ The functions are grouped into a few categories.
 
 ## TOC
 
-- [`root`](#root)
+- [`ownerDocument`](#ownerDocument)
+- [`firstChild`](#firstChild)
+- [`lastChild`](#lastChild)
+- [`previousSibling`](#previousSibling)
+- [`nextSibling`](#nextSibling)
+- [`getTagName`](#getTagName)
+- [`getRootNode`](#getRootNode)
 - [`assertHasStyle`](#assertHasStyle)
 - [`paddingLeft`](#paddingLeft)
 - [`paddingRight`](#paddingRight)
@@ -25,10 +31,14 @@ The functions are grouped into a few categories.
 - [`isLineHovering`](#isLineHovering)
 - [`isHovering`](#isHovering)
 - [`children`](#children)
+- [`allChildIter`](#allChildIter)
+- [`childIterWithI`](#childIterWithI)
+- [`childIter`](#childIter)
 - [`child`](#child)
 - [`getTextContent`](#getTextContent)
 - [`parent`](#parent)
 - [`isHidden`](#isHidden)
+- [`cloneNode`](#cloneNode)
 - [`setAttribute`](#setAttribute)
 - [`setStyle`](#setStyle)
 - [`setStyleValue`](#setStyleValue)
@@ -36,15 +46,72 @@ The functions are grouped into a few categories.
 - [`addClass`](#addClass)
 - [`toggleClass`](#toggleClass)
 - [`remove`](#remove)
+- [`insertBefore`](#insertBefore)
+- [`replaceChild`](#replaceChild)
+- [`removeChild`](#removeChild)
 - [`appendTextNode`](#appendTextNode)
-- [`appendNode`](#appendNode)
+- [`appendChild`](#appendChild)
 - [`removeChildren`](#removeChildren)
 - [`setTextContent`](#setTextContent)
 - [`attachRemap`](#attachRemap)
 
+# Reflection
+
 These are functions that provide information on the state of the tree.
 
-## `root`
+## `ownerDocument`
+
+Returns the instance that owns this ast
+
+- **Returns**: `Banana.Instance` - The instance that owns the ast
+
+## `firstChild`
+
+Returns the first child node
+
+- **Parameters**:
+
+  - `allowString` (boolean?): Whether to consider strings as child nodes or not (default false)
+
+- **Returns**: `string`|`Banana.Ast` - The first child node. If `allowString` is nil or false, then this function only returns `Banana.Ast`
+
+## `lastChild`
+
+Returns the last child node
+
+- **Parameters**:
+
+  - `allowString` (boolean?): Whether to consider strings as child nodes or not (default false)
+
+- **Returns**: `string`|`Banana.Ast` - The last child node. If `allowString` is nil or false, then this function only returns `Banana.Ast`
+
+## `previousSibling`
+
+Returns the node that comes before this node in the dom
+
+- **Parameters**:
+
+  - `allowString` (boolean?): Whether to consider strings as previous nodes or not (default false)
+
+- **Returns**: `string`|`Banana.Ast` - The previous node. If `allowString` is nil or false, then this function only returns `Banana.Ast`
+
+## `nextSibling`
+
+Returns the node that comes after this node in the dom
+
+- **Parameters**:
+
+  - `allowString` (boolean?): Whether to consider strings as nodes or not (default false)
+
+- **Returns**: `string`|`Banana.Ast` - The next node. If `allowString` is nil or false, then this function only returns `Banana.Ast`
+
+## `getTagName`
+
+Returns the name of the tag that the ast represents (eg. 'div')
+
+- **Returns**: `string` - the tag name
+
+## `getRootNode`
 
 Returns the root node of this section of the DOM tree.
 
@@ -157,6 +224,43 @@ Returns all child AST nodes of this element (excluding text nodes).
 
 - **Returns**: `Banana.Ast[]` - An array of child nodes.
 
+## `allChildIter`
+
+Returns an iterator that iterates over all children (including text nodes).
+
+### Example
+
+```nml
+<nml>
+  <body>
+    <div> div 1</div>
+    text node
+    <div> div 2</div>
+    <div> div 3</div>
+    <script>
+      local body = document:body()
+
+      for node in body:childIterWithI() do
+        if type(node) == "string" then
+          print(node)
+        else
+          print(node:getTextContent())
+        end
+      end
+      -- prints:
+      -- div 1
+      -- text node
+      -- div 2
+      -- div 3
+    </script>
+  </body>
+</nml>
+```
+
+## `childIterWithI`
+
+Returns an iterator that can be used to iterate over all ast children with their corresponding index
+
 ### Example
 
 ```nml
@@ -171,6 +275,7 @@ Returns all child AST nodes of this element (excluding text nodes).
 
       for i, node in body:childIterWithI() do
         print(i .. ": " .. node:getTextContent())
+        assert(body:child(i) == node)
       end
       -- prints:
       -- 1: div 1
@@ -180,6 +285,10 @@ Returns all child AST nodes of this element (excluding text nodes).
   </body>
 </nml>
 ```
+
+## `childIter`
+
+Returns an iterator that can be used to iterate over all ast children
 
 ### Example
 
@@ -246,6 +355,16 @@ Checks if this node is not rendered.
 
 - **Returns**: `boolean` - `true` if not rendered, `false` otherwise.
 
+## `cloneNode`
+
+Duplicates the node. Since the same node cannot be in the tree at two different places (that would introduce rendering weirdness), you should use clone sometimes
+
+- **Parameters**:
+
+  - `deep` (boolean): Whether to duplicate the entire subtree (children...) or just the caller node
+
+- **Returns**: A duplicated ast node
+
 # Setters
 
 These are functions that change the state of the tree and trigger a rerender
@@ -296,7 +415,36 @@ Toggles the specified class in the node's class list.
 
 ## `remove`
 
-Removes the node from the DOM.
+Removes the node from the DOM and deletes all associated keymaps
+
+## `insertBefore`
+
+Inserts the first parameter into this ast before the reference node. See [mdn docs](https://developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore) for more info
+
+- **Parameters**:
+  - `child` (string|`Banana.Ast`): The node to add
+  - `referenceNode` (string|`Banana.Ast`): The node to insert before
+
+## `replaceChild`
+
+Replaces the second parameter with the first parameter in this node's child list. Does nothing if `newNode` is not in this node's child list
+
+- **Parameters**:
+
+  - `newNode` (string|`Banana.Ast`): The node to remove
+  - `node` (string|`Banana.Ast`): The node to replace
+
+- **Returns**: `string`|`Banana.Ast`|`nil` - The removed node, or nil if the node is not found
+
+## `removeChild`
+
+Removes the passed node from this node's child list then returns the new node
+
+- **Parameters**:
+
+  - `child` (string|`Banana.Ast`): The node to remove
+
+- **Returns**: `string`|`Banana.Ast`|`nil` - The removed node, or nil if the node is not found
 
 ## `appendTextNode`
 
@@ -305,7 +453,7 @@ Appends text to the node's child list.
 - **Parameters**:
   - `text` (string): The text to add.
 
-## `appendNode`
+## `appendChild`
 
 Appends a child node to this node.
 

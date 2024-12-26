@@ -2,7 +2,6 @@ For most of the properties on this page, you can just look up its documentation 
 
 ## TOC
 
-- [aspect-ratio](#aspect-ratio)
 - [hl-underline](#hl-underline)
 - [hl-italic](#hl-italic)
 - [hl-bold](#hl-bold)
@@ -10,9 +9,10 @@ For most of the properties on this page, you can just look up its documentation 
 - [hl-bg](#hl-bg)
 - [hl-\_\_name](#hl-__name)
 - [hl-link](#hl-link)
-- [list-style-type](#list-style-type)
 - [width](#width)
 - [height](#height)
+- [aspect-ratio](#aspect-ratio)
+- [list-style-type](#list-style-type)
 - [text-align](#text-align)
 - [display](#display)
 - [flex-basis](#flex-basis)
@@ -44,15 +44,7 @@ For most of the properties on this page, you can just look up its documentation 
 
 Following is all the properties currently allowed:
 
-## aspect-ratio
-
-Sets the aspect ratio of the element
-
-[docs](https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio)
-
-Accepts:
-
-- `<number>`
+# Highlighting
 
 ## hl-underline
 
@@ -90,7 +82,7 @@ Accepts:
 
 ## hl-\_\_name
 
-Sets the name of the highlight group to allow global overriding
+Sets the name of the highlight group to allow global overriding. See [Highlights](Highlights) for mor info
 
 Accepts:
 
@@ -104,20 +96,7 @@ Accepts:
 - `<string>`
 - `<plain value>`
 
-## list-style-type
-
-Changes the bullet point type of all children elements. (Default "\*")
-
-Accepts:
-
-- `<string>` (eg "● " changes ul li's to ●)
-- `roman`. Lowercase roman numerals (only works in `<ol>`)
-- `Roman`. Uppercase roman numerals (only works in `<ol>`)
-- `alpha`. Lowercase letters (only works in `<ol>`)
-- `Alpha`. Uppercase letters (only works in `<ol>`)
-- `number`. Numbers (only works in `<ol>`)
-- `star`. A "\*" (only works in `<ul>`)
-- `dash`. A "-" (only works in `<ul>`)
+# Sizing
 
 ## width
 
@@ -130,6 +109,18 @@ Accepts:
 Accepts:
 
 - `<number>(ch|%)`
+
+## aspect-ratio
+
+Sets the aspect ratio of the element
+
+[docs](https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio)
+
+Accepts:
+
+- `<number>`
+
+# Miscellaneous
 
 ## text-align
 
@@ -150,6 +141,21 @@ Accepts:
 - `inherit`
 - `initial`
 - `none`
+
+## list-style-type
+
+Changes the bullet point type of all children elements. (Default "\*")
+
+Accepts:
+
+- `<string>` (eg "● " changes ul li's to ●)
+- `roman`. Lowercase roman numerals (only works in `<ol>`)
+- `Roman`. Uppercase roman numerals (only works in `<ol>`)
+- `alpha`. Lowercase letters (only works in `<ol>`)
+- `Alpha`. Uppercase letters (only works in `<ol>`)
+- `number`. Numbers (only works in `<ol>`)
+- `star`. A "\*" (only works in `<ul>`)
+- `dash`. A "-" (only works in `<ul>`)
 
 # Flex properties
 

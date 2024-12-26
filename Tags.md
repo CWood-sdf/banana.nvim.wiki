@@ -94,9 +94,15 @@ Contains unformatted text (eg any text in a pre will not be touched by the forma
 
 an inline element with no default styles. literally consider this element as an inline div
 
-### Examples
+## `<template>`
 
-with the `name` attribute:
+An element used to create a component. There are three attributes that it can have: `name`, `import`, and `use-imports-from`.
+
+- if `name` is set, it creates a component tag that can be used with that name
+- if `import` is set, the parser adds the listed file to the component search path for the current tree
+- if `use-imports-from` is set, the parser adds all the items in the component search path at the root of the specified file to the current tree's component search path. Allows for the creation of component barrel files
+
+### `name` example
 
 ```html
 <nml>
@@ -115,7 +121,7 @@ with the `name` attribute:
 </nml>
 ```
 
-with the `import` attribute:
+### `import` example
 
 ```html
 <!-- in PLUGINDIR/banana/plugin/Greet.nml -->
@@ -140,7 +146,7 @@ with the `import` attribute:
 </nml>
 ```
 
-with the `use-imports-from` attribute:
+### `use-imports-from` example
 
 ```html
 <!-- in PLUGINDIR/banana/plugin/Greet.nml -->
@@ -169,6 +175,12 @@ with the `use-imports-from` attribute:
   </body>
 </nml>
 ```
+
+## `<slot>`
+
+A place for optional user content in a component
+
+See the above examples for template for example usage
 
 ## `<title>`
 
