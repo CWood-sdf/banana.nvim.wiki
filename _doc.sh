@@ -19,19 +19,19 @@ cd temp
 mkdir doc
 
 echo "lowercasing files"
-find * -exec ../lower.sh {} \;
+find * -type f -exec ../lower.sh {} \;
 
 echo "removing table of contents"
-find * -exec ../rmtoc.sh {} \;
+find * -type f -exec ../rmtoc.sh {} \;
 
 echo "generating documentation"
-find * -exec ../gendoc.sh {} \;
+find * -type f -exec ../gendoc.sh {} \;
 
 cd ..
 mv temp/doc doc
 
 echo "cleanup"
-rm temp panvimdoc -rf
+# rm temp panvimdoc -rf
 
 echo "generating helptags"
 vim -c "helpt doc" -c q

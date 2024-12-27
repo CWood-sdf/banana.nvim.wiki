@@ -2,21 +2,40 @@ This section will detail how each tag works and any relevant notes for when usin
 
 The currently implemented tags are:
 
-## `<body>`
+## TOC
+
+- [`body`](#body)
+- [`br`](#br)
+- [`div`](#div)
+- [`h1`](#h1)
+- [`head`](#head)
+- [`li`](#li)
+- [`meta`](#meta)
+- [`nml`](#nml)
+- [`ol`](#ol)
+- [`p`](#p)
+- [`pre`](#pre)
+- [`span`](#span)
+- [`template`](#template)
+- [`slot`](#slot)
+- [`title`](#title)
+- [`ul`](#ul)
+
+## `body`
 
 the body tag for an nml document
 
 for all instances there MUST be one `<body>` under the `<nml>`
 
-## `<br>`
+## `br`
 
 inserts a line break
 
-## `<div>`
+## `div`
 
 a generic block-type container that has no default styling properties of its own
 
-## `<h1>`
+## `h1`
 
 a heading level-one element. currently it has no default styling so it just appears as a `<p>` tag. a good default styling would be, but that is currently not enforced:
 
@@ -27,15 +46,15 @@ h1 {
 }
 ```
 
-## `<head>`
+## `head`
 
 the head tag for all `<nml>` documents. a place to put all `<meta>`, `<style>`, `<script>`, `<title>`, etc tags
 
-## `<li>`
+## `li`
 
 A list item tag. See [ul](Tag-ul) and [ol](Tag-ol) for reference
 
-## `<meta>`
+## `meta`
 
 sets window and buffer properties on the [Instance](Instance)
 
@@ -49,23 +68,23 @@ for example, to set the buffer filetype, use this tag:
 
 currently, the only supported identifiers are `buf` and `win` (for buffer options and window options, respectively).
 
-## `<nml>`
+## `nml`
 
 the nml tag for a document
 
 all nml files that are directly opened by an instance (eg passed as the file parameter to create an instance) must have an nml tag as root tag
 
-## `<ol>`
+## `ol`
 
 creates an ordered list
 
 the list type defaults to a number ("1."), but it can be set with [list-style-type](Prop-list-style-type)
 
-## `<p>`
+## `p`
 
 an unstyled block wise element. the only difference between this and [div](Tag-div) is that all elements inside of `<p>` must be inline, whereas `<div>` can contain block elements
 
-## `<pre>`
+## `pre`
 
 This tag does not work fully yet **PLEASE DONT USE**
 
@@ -90,11 +109,11 @@ Contains unformatted text (eg any text in a pre will not be touched by the forma
 </nml>
 ```
 
-## `<span>`
+## `span`
 
 an inline element with no default styles. literally consider this element as an inline div
 
-## `<template>`
+## `template`
 
 An element used to create a component. There are three attributes that it can have: `name`, `import`, and `use-imports-from`.
 
@@ -176,19 +195,19 @@ An element used to create a component. There are three attributes that it can ha
 </nml>
 ```
 
-## `<slot>`
+## `slot`
 
 A place for optional user content in a component
 
 See the above examples for template for example usage
 
-## `<title>`
+## `title`
 
 Sets the name of the buffer
 
 for use in a `<head>` tag
 
-## `<ul>`
+## `ul`
 
 creates an unordered list
 
