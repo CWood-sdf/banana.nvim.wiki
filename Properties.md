@@ -1,4 +1,6 @@
-For most of the properties on this page, you can just look up its documentation on the mdn docs
+## Properties
+
+For most of the properties on this page, you can just look up its documentation on the mdn docs [here](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
 
 ## TOC
 
@@ -82,7 +84,7 @@ Accepts:
 
 ## hl-\_\_name
 
-Sets the name of the highlight group to allow global overriding. See [Highlights](Highlights) for mor info
+Sets the name of the highlight group to allow global overriding. See [Highlights](Highlights) for more info
 
 Accepts:
 

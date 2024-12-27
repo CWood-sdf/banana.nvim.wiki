@@ -1,3 +1,5 @@
+## Templating
+
 Currently, the only templating supported is a very simple character substitution via the % character.
 
 ```html

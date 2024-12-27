@@ -1,3 +1,5 @@
+## Selectors
+
 Banana currently supports the following minimal list of selectors:
 
 - The universal selector (`*`)
