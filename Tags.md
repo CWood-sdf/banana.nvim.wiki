@@ -63,7 +63,7 @@ to use this tag, just have an attribute that starts with an identifier, then a h
 for example, to set the buffer filetype, use this tag:
 
 ```html
-<meta buf-filetype="lua"></meta>
+<meta name="buf-filetype" value="lua" />
 ```
 
 currently, the only supported identifiers are `buf` and `win` (for buffer options and window options, respectively).
