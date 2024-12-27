@@ -59,6 +59,10 @@ The functions are grouped into a few categories.
 
 These are functions that provide information on the state of the tree.
 
+> [!NOTE]
+>
+> Any function that returns information about the render state of the tree (eg `getWidth()`) will not contain correct information directly after calling a function that would change the render (eg `appendChild()`).
+
 ## `ownerDocument`
 
 Returns the instance that owns this ast
