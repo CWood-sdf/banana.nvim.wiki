@@ -31,7 +31,3 @@ cd ..
 mv temp/doc doc
 
 echo "cleanup"
-# rm temp panvimdoc -rf
-
-echo "generating helptags"
-vim -c "helpt doc" -c q
